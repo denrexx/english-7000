@@ -1,6 +1,6 @@
 'use strict';
 const progressSync = {
-  key:'lexi.shared.v1', previous:'lexi.previous-progress', unsynced:'lexi.unsynced-progress',
+  key:'lexi.7000.shared', previous:'lexi.7000.previous-progress', unsynced:'lexi.7000.unsynced-progress',
   enabled:false, revision:0, pending:null, busy:false, timer:null, last:null, warned:false,
   metadata(){try{return JSON.parse(localStorage.getItem(this.key));}catch{return null;}},
   remember(dirty=!!this.pending){try{localStorage.setItem(this.key,JSON.stringify({revision:this.revision,dirty}));}catch{}},
@@ -22,7 +22,7 @@ const progressSync = {
   },
   async request(query='',options={}){
     const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),4000);
-    try{return await fetch(`api/progress${query}`,{cache:'no-store',...options,signal:controller.signal});}
+    try{return await fetch(`api/progress/7000${query}`,{cache:'no-store',...options,signal:controller.signal});}
     finally{clearTimeout(timeout);}
   },
   adopt(document,redraw=true){

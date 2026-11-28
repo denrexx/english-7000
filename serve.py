@@ -26,7 +26,7 @@ class Handler(SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        if urlsplit(self.path).path == '/api/progress':
+        if urlsplit(self.path).path == '/api/progress/7000':
             document = self.server.progress.read()
             if urlsplit(self.path).query == f"revision={document['revision']}" and document['state'] is not None:
                 self.send_response(204)
@@ -58,7 +58,7 @@ class Handler(SimpleHTTPRequestHandler):
             super().do_GET()
 
     def do_POST(self):
-        if urlsplit(self.path).path != '/api/progress':
+        if urlsplit(self.path).path != '/api/progress/7000':
             self.send_error(404)
             return
         origin = self.headers.get('Origin')
@@ -90,7 +90,7 @@ class Handler(SimpleHTTPRequestHandler):
         super().do_HEAD()
 
     def end_headers(self):
-        self.send_header('Cache-Control', 'no-store' if urlsplit(self.path).path == '/api/progress' else 'no-cache')
+        self.send_header('Cache-Control', 'no-store' if urlsplit(self.path).path == '/api/progress/7000' else 'no-cache')
         self.send_header('X-Content-Type-Options', 'nosniff')
         self.send_header('Referrer-Policy', 'no-referrer')
         self.send_header('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'")
@@ -103,11 +103,11 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description='English 5100 server')
+    parser = argparse.ArgumentParser(description='English 7000 server')
     parser.add_argument('--port', type=int, default=8080)
     parser.add_argument('--host', default='127.0.0.1')
     parser.add_argument('--lan', action='store_true', help='Открыть сайт для устройств в локальной сети')
-    parser.add_argument('--state-file', type=Path, default=Path.home() / '.local/share/english-5100/progress.sqlite3', help='Файл общего прогресса')
+    parser.add_argument('--state-file', type=Path, default=Path.home() / '.local/share/english-7000/progress.sqlite3', help='Файл общего прогресса')
     args = parser.parse_args()
     if args.lan:
         args.host = '0.0.0.0'
@@ -135,7 +135,7 @@ if __name__ == '__main__':
         for address in sorted(addresses):
             print(f'В локальной сети: http://{address}:{args.port}', flush=True)
     else:
-        print(f'English 5100: http://{args.host}:{args.port}', flush=True)
+        print(f'English 7000: http://{args.host}:{args.port}', flush=True)
     print('Остановить: Ctrl+C', flush=True)
     try:
         server.serve_forever()

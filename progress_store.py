@@ -10,9 +10,9 @@ def validate_state(state):
         return type(value) in (int, float) and math.isfinite(value) and value >= 0
 
     def ids(values):
-        return isinstance(values, list) and len(values) <= 12000 and all(isinstance(v, str) and 0 < len(v) < 200 for v in values)
+        return isinstance(values, list) and len(values) <= 14200 and all(isinstance(v, str) and 0 < len(v) < 200 for v in values)
 
-    if not isinstance(state, dict) or type(state.get('version')) is not int or state['version'] != 1:
+    if not isinstance(state, dict) or type(state.get('version')) is not int or state['version'] != 1 or state.get('levelLayout') != '7000-v1':
         raise ValueError('Invalid progress version')
     if not all(ids(state.get(key)) for key in ('known', 'unknown')):
         raise ValueError('Invalid word collection')

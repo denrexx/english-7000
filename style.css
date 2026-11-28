@@ -91,3 +91,16 @@ button.demo-card{width:100%;height:100%;text-align:left;touch-action:manipulatio
 .hero-art .demo-card.departing{z-index:4;opacity:1;animation:none;pointer-events:none}
 .demo-bottom span{transition:transform .2s var(--ease-out)}
 .card-stack{isolation:isolate}
+
+
+@media (min-width: 1050px) {
+  .levels { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.answer .answer-key, .shortcut-key {
+  width: auto;
+  min-width: 3.4em;
+  padding-inline: .45em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.question-word { overflow-wrap: anywhere; text-wrap: balance; }
