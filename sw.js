@@ -1,6 +1,6 @@
 'use strict';
 const CORE='lexi-core-7000-v1';
-const AUDIO='lexi-audio-7000-v1';
+const AUDIO='lexi-audio-7000-v2';
 const files=['./','index.html','style.css','tokens.css','app.js','sync.js','data.json','manifest.webmanifest'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CORE).then(cache=>cache.addAll(files)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('lexi-')&&k!==CORE&&k!==AUDIO).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
@@ -11,12 +11,14 @@ self.addEventListener('fetch',event=>{
   if(url.pathname.includes('/audio/')) {
     event.respondWith((async()=>{
       let cache;
+      try { cache=await caches.open(AUDIO); } catch {}
+      let response;
       try {
-        cache=await caches.open(AUDIO);
-        const cached=await cache.match(event.request);
-        if(cached)return cached;
-      } catch {}
-      const response=await fetch(event.request);
+        response=await fetch(event.request, {cache:'no-cache'});
+      } catch {
+        return await cache?.match(event.request) || new Response('Offline',{status:503});
+      }
+      if(!response.ok)return await cache?.match(event.request) || response;
       if(response.ok&&cache)try {
         const keys=await cache.keys();
         for(const key of keys.slice(0,Math.max(0,keys.length-79)))await cache.delete(key);
